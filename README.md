@@ -12,15 +12,24 @@ Remove-Item Env:ADMIN_PASSWORD
 npm start
 ```
 
+On macOS/Linux, set the variable for the seed command like this:
+
+```sh
+ADMIN_PASSWORD="choose-a-unique-password-of-at-least-12-characters" npm run seed
+npm start
+```
+
+Use your own strong password (at least 12 characters). The seed command hashes it before storing it. To change the admin password on an already-seeded database, set `ADMIN_PASSWORD` and run `npm run seed` again; existing league data is left unchanged. If the variable is omitted on an already-seeded database, the seed command does nothing.
+
 Open http://localhost:3000
 
 ## Admin
 
 - Login: http://localhost:3000/admin/login.html
 - Username: `admin`
-- Password: the value supplied as `ADMIN_PASSWORD` when seeding a fresh database
+- Password: the value supplied as `ADMIN_PASSWORD` when seeding or updating the database
 
-Never commit the password or expose it in frontend code. The current local database already has its own admin password; changing `ADMIN_PASSWORD` only affects a fresh database seed.
+Never commit the password or expose it in frontend code.
 
 ## Features
 

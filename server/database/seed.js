@@ -3,8 +3,21 @@ const db = require('./db');
 
 async function seed() {
     const counts = await db.get('SELECT COUNT(*) c FROM teams');
-    if (counts.c > 0) { console.log('Database already seeded'); return process.exit(0) }
     const adminPassword = process.env.ADMIN_PASSWORD;
+    if (counts.c > 0) {
+        if (adminPassword !== undefined) {
+            if (adminPassword.length < 12) throw new Error('Set ADMIN_PASSWORD to a value with at least 12 characters.');
+            await db.run(
+                `INSERT INTO admins(username,password_hash,name) VALUES(?,?,?)
+                 ON CONFLICT(username) DO UPDATE SET password_hash=excluded.password_hash`,
+                ['admin', await bcrypt.hash(adminPassword, 12), 'League Administrator']
+            );
+            console.log('Database already seeded. Admin password updated.');
+        } else {
+            console.log('Database already seeded');
+        }
+        return process.exit(0);
+    }
     if (!adminPassword || adminPassword.length < 12) throw new Error('Set ADMIN_PASSWORD to a value with at least 12 characters before seeding.');
     await db.run('DELETE FROM admins');
     await db.run('INSERT INTO admins(username,password_hash,name) VALUES(?,?,?)', ['admin', await bcrypt.hash(adminPassword, 12), 'League Administrator']);

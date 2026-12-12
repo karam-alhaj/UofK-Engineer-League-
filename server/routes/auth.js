@@ -9,6 +9,7 @@ router.post('/login', async (req, res, next) => {
         const { username, password } = req.body;
         if (!username || !password) return res.status(400).json({ error: 'Username and password are required' });
         const admin = await db.get('SELECT * FROM admins WHERE username = ?', [username.trim().toLowerCase()]);
+        console.log(admin);
         if (!admin || !(await bcrypt.compare(password, admin.password_hash))) return res.status(401).json({ error: 'Invalid username or password' });
         req.session.adminId = admin.id;
         req.session.username = admin.username;
