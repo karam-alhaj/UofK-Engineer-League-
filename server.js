@@ -6,6 +6,10 @@ const db = require('./server/database/db');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+if (process.env.ADMIN_PASSWORD !== undefined && process.env.ADMIN_PASSWORD.length < 12) {
+    throw new Error('ADMIN_PASSWORD must contain at least 12 characters');
+}
+
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
