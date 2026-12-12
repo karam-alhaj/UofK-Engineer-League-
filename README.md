@@ -27,9 +27,15 @@ Open http://localhost:3000
 
 - Login: http://localhost:3000/admin/login.html
 - Username: `admin`
-- Password: the value supplied as `ADMIN_PASSWORD` when seeding or updating the database
+- Password: the value supplied as `ADMIN_PASSWORD`
 
-Never commit the password or expose it in frontend code.
+`ADMIN_PASSWORD` is the source of truth when it is configured. Changing it and restarting the service immediately changes the admin login password; the database does not need to be reset. The password must contain at least 12 characters.
+
+### Recover an existing deployment
+
+Set `ADMIN_PASSWORD` in the hosting environment to a new unique password with at least 12 characters, then restart or redeploy the service. Log in with username `admin` and that new environment password.
+
+If `ADMIN_PASSWORD` is not configured, the server falls back to the password hash stored in the SQLite database. Never commit the password or expose it in frontend code.
 
 ## Features
 
