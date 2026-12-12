@@ -4,7 +4,7 @@
     "description": "University Engineering Football League",
     "main": "server.js",
     "scripts": {
-        "start": "node server/database/seed.js node server.js",
+        "start": ["node server/database/seed.js","node server.js"],
         "dev": "node server.js",
         "seed": "node server/database/seed.js"
     },
