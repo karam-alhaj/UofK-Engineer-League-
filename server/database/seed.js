@@ -21,7 +21,7 @@ async function seed() {
     if (!adminPassword || adminPassword.length < 12) throw new Error('Set ADMIN_PASSWORD to a value with at least 12 characters before seeding.');
     await db.run('DELETE FROM admins');
     await db.run('INSERT INTO admins(username,password_hash,name) VALUES(?,?,?)', ['admin', await bcrypt.hash(adminPassword, 12), 'League Administrator']);
-    const faculties = ['Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Computer Engineering', 'Chemical Engineering', 'Architectural Engineering'];
+    const faculties = db.fixedFaculties;
     const facultyIds = [];
     for (const name of faculties) { const r = await db.run('INSERT INTO faculties(name,short_name,color) VALUES(?,?,?)', [name, name.split(' ')[0], '#155EEF']); facultyIds.push(r.id) }
     const teams = ['Electric Stars', 'Mechanical United', 'Civil Titans', 'Cyber Falcons', 'Chemical Rovers', 'Architect Kings', 'Power Strikers', 'Turbo FC', 'Build Masters', 'Data Lions', 'Reaction XI', 'Design FC'];

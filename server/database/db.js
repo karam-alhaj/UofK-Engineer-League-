@@ -6,6 +6,15 @@ const dataDir = path.join(__dirname, '../../data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 const dbPath = process.env.DB_PATH || path.join(dataDir, 'league.db');
 const sqlite = new sqlite3.Database(dbPath);
+const fixedFaculties = [
+  'Agricultural Engineering',
+  'Surveying Engineering',
+  'Chemical Engineering',
+  'Electrical Engineering',
+  'Mining Engineering',
+  'Mechanical Engineering',
+  'Civil Engineering'
+];
 
 sqlite.exec(`
 PRAGMA foreign_keys = ON;
@@ -84,6 +93,10 @@ CREATE TABLE IF NOT EXISTS player_awards (
 
 const fixed = [['Group A', 'A'], ['Group B', 'B'], ['Group C', 'C'], ['Group D', 'D'], ['Group E', 'E'], ['Group F', 'F']];
 fixed.forEach(([name, code]) => sqlite.run('INSERT OR IGNORE INTO groups(name, code) VALUES (?,?)', [name, code]));
+fixedFaculties.forEach(name => sqlite.run(
+  'INSERT OR IGNORE INTO faculties(name, short_name, color) VALUES (?, ?, ?)',
+  [name, name.split(' ')[0], '#155EEF']
+));
 
 function run(sql, params = []) {
   return new Promise((resolve, reject) => sqlite.run(sql, params, function (err) {
@@ -105,4 +118,4 @@ function transaction(tasks) {
   });
 }
 
-module.exports = { sqlite, run, get, all, transaction, dbPath };
+module.exports = { sqlite, run, get, all, transaction, dbPath, fixedFaculties };
