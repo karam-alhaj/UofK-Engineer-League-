@@ -1,13 +1,11 @@
 const express = require('express');
-const path = require('path');
-const fs = require('fs');
 const multer = require('multer');
 const db = require('../database/db');
+const { uploadDir } = require('../storage');
 const requireAdmin = require('../middleware/auth');
 const router = express.Router();
 router.use(requireAdmin);
 
-const uploadDir = path.join(__dirname, '../uploads');
 const upload = multer({
     storage: multer.diskStorage({
         destination: uploadDir,

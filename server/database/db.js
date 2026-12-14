@@ -1,10 +1,6 @@
-const fs = require('fs');
-const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
+const { dbPath } = require('../storage');
 
-const dataDir = path.join(__dirname, '../../data');
-if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
-const dbPath = process.env.DB_PATH || path.join(dataDir, 'league.db');
 const sqlite = new sqlite3.Database(dbPath);
 const fixedFaculties = [
   'Agricultural Engineering',

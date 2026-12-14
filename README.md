@@ -23,6 +23,21 @@ Use your own strong password (at least 12 characters). The seed command hashes i
 
 Open http://localhost:3000
 
+## Persistent hosting storage
+
+The app uses `data/league.db` and `server/uploads` by default. On a hosting
+platform, mount a persistent disk and configure both paths to locations on that
+disk:
+
+```text
+DB_PATH=/persistent-data/league.db
+UPLOADS_PATH=/persistent-data/uploads
+```
+
+The directories are created automatically. Keep the same disk mounted across
+restarts and deployments. If only `DB_PATH` is configured, uploaded images still
+use the default `server/uploads` directory and may be lost during replacement.
+
 ## Admin
 
 - Login: http://localhost:3000/admin/login.html
