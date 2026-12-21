@@ -34,6 +34,12 @@ app.use((err, req, res, next) => {
     res.status(err.status || 500).json({ error: err.message || 'Server error' });
 });
 
-app.listen(PORT, () => {
-    console.log(`Engineering League running at http://localhost:${PORT}`);
+const seed = require('./server/database/seed');
+
+seed().catch((error) => {
+    console.error('Startup seed failed:', error);
+}).finally(() => {
+    app.listen(PORT, () => {
+        console.log(`Engineering League running at http://localhost:${PORT}`);
+    });
 });

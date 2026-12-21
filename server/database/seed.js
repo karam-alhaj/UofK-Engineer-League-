@@ -18,7 +18,7 @@ async function seed() {
         } else {
             console.log('Database already seeded');
         }
-        return process.exit(0);
+        return;
     }
 
     if (!adminPassword || adminPassword.length < 12) throw new Error('Set ADMIN_PASSWORD to a value with at least 12 characters before seeding.');
@@ -77,6 +77,10 @@ async function seed() {
     );
 
     console.log(resetData ? 'Database reset and seed complete. Admin username: admin' : 'Seed complete. Admin username: admin');
-    process.exit(0);
 }
-seed().catch(e => { console.error(e); process.exit(1) });
+
+if (require.main === module) {
+    seed().catch(e => { console.error(e); process.exit(1) });
+}
+
+module.exports = seed;
