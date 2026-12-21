@@ -6,7 +6,7 @@ router.get('/stats', async (req, res, next) => {
     try {
         const teams = await db.get('SELECT COUNT(*) count FROM teams');
         const matches = await db.get('SELECT COUNT(*) count FROM matches');
-        const faculties = await db.get('SELECT COUNT(DISTINCT faculty_id) count FROM teams');
+        const faculties = await db.get('SELECT COUNT(*) count FROM faculties');
         res.json({ teams: teams.count, groups: 6, matches: matches.count, faculties: faculties.count });
     } catch (e) { next(e); }
 });
